@@ -1,24 +1,14 @@
-
-# Maven
+# Maven generated files
 target/
 
-# Java
+# Compiled Java files
 *.class
-*.log
 
-# IntelliJ IDEA
+# IDE settings
 .idea/
-*.iml
-out/
-
-# VS Code
 .vscode/
+*.iml
 
-# Eclipse
-.settings/
-.classpath
-.project
-
-# Operating System
+# Operating system files
 .DS_Store
 Thumbs.db
