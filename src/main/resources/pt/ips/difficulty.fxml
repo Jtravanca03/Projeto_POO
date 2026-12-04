@@ -1,0 +1,75 @@
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pt.ips.controller.DifficultyController"
+            stylesheets="@../../css/difficulty.css"
+            styleClass="difficulty-background"
+            onKeyPressed="#onKeyPressed"
+            focusTraversable="true"
+            prefWidth="800"
+            prefHeight="550">
+
+    <top>
+        <HBox alignment="CENTER" spacing="35">
+
+            <ImageView fitWidth="180"
+                       preserveRatio="true">
+                <image>
+                    <Image url="@../../images/logo.png"/>
+                </image>
+            </ImageView>
+
+            <ImageView fitWidth="380"
+                       preserveRatio="true">
+                <image>
+                    <Image url="@../../images/difficulty-title.png"/>
+                </image>
+            </ImageView>
+
+        </HBox>
+    </top>
+
+    <center>
+        <HBox alignment="CENTER" spacing="30">
+
+            <Button styleClass="difficulty-button"
+                    accessibleText="Normal"
+                    onAction="#onNormalClick">
+
+                <graphic>
+                    <ImageView fitWidth="280"
+                               fitHeight="280"
+                               preserveRatio="true">
+                        <image>
+                            <Image url="@../../images/normal-button.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+            <Button styleClass="difficulty-button"
+                    accessibleText="Difícil"
+                    onAction="#onHardClick">
+
+                <graphic>
+                    <ImageView fitWidth="280"
+                               fitHeight="280"
+                               preserveRatio="true">
+                        <image>
+                            <Image url="@../../images/hard-button.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+        </HBox>
+    </center>
+
+</BorderPane>
