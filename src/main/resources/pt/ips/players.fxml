@@ -1,0 +1,123 @@
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pt.ips.controller.PlayerSelectionController"
+            stylesheets="@../../css/players.css"
+            styleClass="players-background"
+            onKeyPressed="#onKeyPressed"
+            focusTraversable="true"
+            prefWidth="800"
+            prefHeight="550">
+
+    <top>
+        <HBox alignment="CENTER" spacing="35">
+
+            <ImageView fitWidth="180"
+                       preserveRatio="true">
+                <image>
+                    <Image url="@../../images/logo.png"/>
+                </image>
+            </ImageView>
+
+            <ImageView fitWidth="340"
+                       preserveRatio="true">
+                <image>
+                    <Image url="@../../images/players-title.png"/>
+                </image>
+            </ImageView>
+
+        </HBox>
+    </top>
+
+    <center>
+        <HBox alignment="CENTER" spacing="25">
+
+            <!-- Player 1 -->
+
+            <Pane prefWidth="340"
+                  prefHeight="216"
+                  minWidth="340"
+                  minHeight="216"
+                  maxWidth="340"
+                  maxHeight="216">
+
+                <ImageView fitWidth="340"
+                           fitHeight="216"
+                           preserveRatio="false"
+                           mouseTransparent="true">
+                    <image>
+                        <Image url="@../../images/player-one-title.png"/>
+                    </image>
+                </ImageView>
+
+                <TextField fx:id="playerOneField"
+                           layoutX="27"
+                           layoutY="83"
+                           prefWidth="286"
+                           prefHeight="53"
+                           promptText="Nome"
+                           accessibleText="Nome do Jogador 1"
+                           styleClass="player-name-field"/>
+
+                <Button fx:id="playerOneButton"
+                        layoutX="105"
+                        layoutY="155"
+                        prefWidth="130"
+                        prefHeight="45.35"
+                        accessibleText="Jogador 1 pronto"
+                        styleClass="ready-button"
+                        onAction="#onPlayerOneReady"/>
+
+            </Pane>
+
+            <!-- Player 2 -->
+
+            <Pane prefWidth="340"
+                  prefHeight="216"
+                  minWidth="340"
+                  minHeight="216"
+                  maxWidth="340"
+                  maxHeight="216">
+
+                <ImageView fitWidth="340"
+                           fitHeight="216"
+                           preserveRatio="false"
+                           mouseTransparent="true">
+                    <image>
+                        <Image url="@../../images/player-two-title.png"/>
+                    </image>
+                </ImageView>
+
+                <TextField fx:id="playerTwoField"
+                           layoutX="27"
+                           layoutY="85"
+                           prefWidth="286"
+                           prefHeight="53"
+                           promptText="Nome"
+                           accessibleText="Nome do Jogador 2"
+                           styleClass="player-name-field"/>
+
+                <Button fx:id="playerTwoButton"
+                        layoutX="105"
+                        layoutY="155"
+                        prefWidth="130"
+                        prefHeight="45.35"
+                        accessibleText="Jogador 2 pronto"
+                        styleClass="ready-button"
+                        onAction="#onPlayerTwoReady"/>
+
+            </Pane>
+
+        </HBox>
+    </center>
+
+</BorderPane>

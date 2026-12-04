@@ -13,8 +13,8 @@ import pt.ips.model.GameConfiguration;
 import java.io.IOException;
 
 /**
- * Main class responsible for launching the JavaFX application
- * and managing screen navigation and resolution scaling.
+ * Main class responsible for launching the application,
+ * managing navigation and scaling the interface.
  */
 public class App extends Application {
 
@@ -24,7 +24,11 @@ public class App extends Application {
     private static Scene scene;
     private static StackPane viewport;
     private static Region currentView;
+
     private static GameConfiguration gameConfiguration;
+
+    private static String playerOneName;
+    private static String playerTwoName;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -69,8 +73,7 @@ public class App extends Application {
     }
 
     /**
-     * Scales the current view according to the screen size
-     * while preserving the original proportions.
+     * Scales the current view while preserving its proportions.
      */
     private static void resizeView() {
 
@@ -113,15 +116,48 @@ public class App extends Application {
             GameConfiguration configuration) {
 
         gameConfiguration = configuration;
+        playerOneName = null;
+        playerTwoName = null;
     }
 
     /**
      * Returns the selected game configuration.
      *
-     * @return The current game configuration.
+     * @return The current configuration.
      */
     public static GameConfiguration getGameConfiguration() {
         return gameConfiguration;
+    }
+
+    /**
+     * Stores the names of both players.
+     *
+     * @param firstName The first player's name.
+     * @param secondName The second player's name.
+     */
+    public static void setPlayerNames(
+            String firstName, String secondName) {
+
+        playerOneName = firstName;
+        playerTwoName = secondName;
+    }
+
+    /**
+     * Returns the first player's name.
+     *
+     * @return The first player's name.
+     */
+    public static String getPlayerOneName() {
+        return playerOneName;
+    }
+
+    /**
+     * Returns the second player's name.
+     *
+     * @return The second player's name.
+     */
+    public static String getPlayerTwoName() {
+        return playerTwoName;
     }
 
     private static Region loadFXML(String fxml) throws IOException {

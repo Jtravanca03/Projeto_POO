@@ -3,6 +3,7 @@ package pt.ips.controller;
 import javafx.fxml.FXML;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+
 import pt.ips.App;
 import pt.ips.model.GameConfiguration;
 
@@ -15,34 +16,38 @@ public class DifficultyController {
 
     /**
      * Selects the Normal difficulty.
+     *
+     * @throws IOException If the next view cannot be loaded.
      */
     @FXML
-    private void onNormalClick() {
+    private void onNormalClick() throws IOException {
         selectDifficulty("Normal");
     }
 
     /**
      * Selects the Hard difficulty.
+     *
+     * @throws IOException If the next view cannot be loaded.
      */
     @FXML
-    private void onHardClick() {
+    private void onHardClick() throws IOException {
         selectDifficulty("Hard");
     }
 
     /**
-     * Creates and stores the selected game configuration.
+     * Stores the configuration and opens player selection.
      *
      * @param difficulty The selected difficulty.
+     * @throws IOException If the next view cannot be loaded.
      */
-    private void selectDifficulty(String difficulty) {
+    private void selectDifficulty(String difficulty)
+            throws IOException {
+
         GameConfiguration config =
                 new GameConfiguration(difficulty);
 
         App.setGameConfiguration(config);
-
-        System.out.println("Difficulty: " + config.getDifficulty());
-        System.out.println("Initial HP: " + config.getInitialHp());
-        System.out.println("Defense bonus: " + config.getDefenseBonus());
+        App.setRoot("players");
     }
 
     /**
@@ -53,6 +58,7 @@ public class DifficultyController {
      */
     @FXML
     private void onKeyPressed(KeyEvent event) throws IOException {
+
         if (event.getCode() == KeyCode.ESCAPE) {
             event.consume();
             App.setRoot("menu");
