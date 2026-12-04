@@ -18,6 +18,7 @@ public class GameConfiguration {
      * @param difficulty The selected difficulty.
      * @throws IllegalArgumentException If the difficulty is invalid.
      */
+
     public GameConfiguration(String difficulty) {
 
         if ("Normal".equalsIgnoreCase(difficulty)) {
