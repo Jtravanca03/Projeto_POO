@@ -1,4 +1,6 @@
-package model;
+package pt.ips.model;
+
+
 
 import enums.PowerType;
 import exceptions.InvalidMoveException;
@@ -15,12 +17,12 @@ public class Game {
     private final Player player1;
     private final Player player2;
     private final Dice dice = new Dice();
-    private final GameConfig config;
-    private final ScoreManager scoreManager;
+    private final GameConfiguration config;
+    private final ScoreManger scoreManager;
     private int currentRound = 1;
     private boolean finished = false;
 
-    public Game(String name1, String name2, GameConfig config, ScoreManager scoreManager)
+    public Game(String name1, String name2, GameConfiguration config, ScoreManager scoreManager)
             throws InvalidMoveException {
         String n1 = name1 == null ? "" : name1.trim();
         String n2 = name2 == null ? "" : name2.trim();
@@ -122,9 +124,6 @@ public class Game {
          return player1; }
     public Player getPlayer2() {
          return player2; }
-    public GameConfig getConfig() {
-         return config; }
-    public int getCurrentRound() {
-         return Math.min(currentRound, MAX_ROUNDS); }
+    public GameConfig getConfig() { return config; }
+    public int getCurrentRound() { return Math.min(currentRound, MAX_ROUNDS); }
 }
-
