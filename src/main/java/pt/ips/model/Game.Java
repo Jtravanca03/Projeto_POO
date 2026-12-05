@@ -3,68 +3,62 @@ package pt.ips.model;
 import java.util.List;
 
 /**
- * Coordinates a PvP card duel match between two players, managing up to 10 rounds,
- * card selection and replenishment, dice rolls, damage resolution, and high-score updates.
+ * Manages a match between two players.
  */
 public class Game {
 
-    /**
-     * The maximum number of rounds allowed in a single match.
-     */
-    public static final int MAX_ROUNDS = 10;
-
-    /**
-     * The bonus points awarded to the match winner upon completion.
-     */
-    public static final int WIN_BONUS = 10;
-
-    private final Player player1;
-    private final Player player2;
-    private final Dice dice = new Dice();
-    private final GameConfiguration config;
-    private final ScoreManager scoreManager;
-
+    private Player player1;
+    private Player player2;
+    private GameConfiguration config;
+    private ScoreManager scoreManager;
+    private Dice dice = new Dice();
     private int currentRound = 1;
-    private boolean finished = false;
+    private int turn = 1;
+    private int dice1;
+    private int dice2;
+    private boolean finished;
 
     /**
-     * Creates a new match between two named players using the specified configuration
-     * and score manager, initializing each player's character and five-card deck.
+     * Creates a new game with two players.
      *
-     * @param name1        the display name of the first player; must not be {@code null} or blank
-     * @param name2        the display name of the second player; must not be {@code null}, blank,
-     *                     or equal (case-insensitive) to {@code name1}
-     * @param config       the {@link GameConfiguration} defining initial HP and defense bonuses;
-     *                     defaults to 100 HP and 0 bonus if {@code null}
-     * @param scoreManager the {@link ScoreManager} used to persist high scores at match end;
-     *                     may be {@code null}
-     * @throws InvalidMoveException if either player name is blank or both names are identical
+     * @param name1 First player's name.
+     * @param name2 Second player's name.
+     * @param config Game configuration.
+     * @param scoreManager Score manager.
      */
-    public Game(String name1, String name2, GameConfiguration config, ScoreManager scoreManager)
-            throws InvalidMoveException {
-        String n1 = name1 == null ? "" : name1.trim();
-        String n2 = name2 == null ? "" : name2.trim();
+    public Game(String name1, String name2, GameConfiguration config,
+                ScoreManager scoreManager) {
 
-        if (n1.isEmpty() || n2.isEmpty()) {
-            throw new InvalidMoveException("Os dois jogadores têm de ter nome.");
-        }
-        if (n1.equalsIgnoreCase(n2)) {
-            throw new InvalidMoveException("Os nomes dos jogadores têm de ser diferentes.");
+        if (!validName(name1) || !validName(name2) ||
+                name1.trim().equalsIgnoreCase(name2.trim()) || config == null) {
+            throw new IllegalArgumentException("Invalid game configuration.");
         }
 
         this.config = config;
         this.scoreManager = scoreManager;
 
-        int hp = config != null ? config.getInitialHp() : 100;
-        this.player1 = new Player(n1, new GameCharacter(hp), createCards());
-        this.player2 = new Player(n2, new GameCharacter(hp), createCards());
+        player1 = new Player(name1.trim(), new GameCharacter(config.getInitialHp()));
+        player2 = new Player(name2.trim(), new GameCharacter(config.getInitialHp()));
+
+        player1.getCards().addAll(createCards());
+        player2.getCards().addAll(createCards());
     }
 
     /**
-     * Creates a standard five-card deck containing attack and defense cards
-     * across {@link PowerType#AD} and {@link PowerType#AP} types.
+     * Checks if a player's name is valid.
      *
-     * @return an immutable {@link List} of five {@link Card} instances
+     * @param name Player's name.
+     * @return True if the name is valid.
+     */
+    private boolean validName(String name) {
+        return name != null && !name.isBlank() &&
+                !name.contains(";") && !name.contains("\n") && !name.contains("\r");
+    }
+
+    /**
+     * Creates the five cards available to each player.
+     *
+     * @return List containing the five cards.
      */
     public static List<Card> createCards() {
         return List.of(
@@ -77,139 +71,230 @@ public class Game {
     }
 
     /**
-     * Registers a card selection from the specified player's hand for the current round.
+     * Returns the player whose turn it is.
      *
-     * @param player the {@link Player} making the selection
-     * @param index  the zero-based index of the card in the player's hand
-     * @throws InvalidMoveException if the match has already ended or {@code player} is not part of this match
+     * @return Current player, or null if neither player can play.
      */
-    public void chooseCard(Player player, int index) throws InvalidMoveException {
-        if (isOver()) throw new InvalidMoveException("A partida já terminou.");
-        if (player != player1 && player != player2) throw new InvalidMoveException("Jogador desconhecido.");
+    public Player getCurrentPlayer() {
+        if (isOver() || turn == 3) {
+            return null;
+        }
+
+        return turn == 1 ? player1 : player2;
+    }
+
+    /**
+     * Allows a player to select an available card.
+     *
+     * @param player Player selecting the card.
+     * @param index Position of the card in the list.
+     */
+    public void chooseCard(Player player, int index) {
+        if (player == null || player != getCurrentPlayer() ||
+                index < 0 || index >= player.getCards().size() ||
+                !player.getCards().get(index).isAvailable()) {
+            throw new IllegalArgumentException("Invalid card selection.");
+        }
+
         player.chooseCard(index);
     }
 
     /**
-     * Resolves the current round once both players have selected a card.
-     * Rolls a six-sided die for each player, computes total card strengths, applies damage
-     * and points, advances the round counter, and replenishes both players' cards at round 6.
+     * Rolls the dice and passes the turn.
      *
-     * @return a {@link RoundResult} summarizing the played cards, die rolls, strengths, and damage dealt
-     * @throws InvalidMoveException if the match has already ended or either player has not chosen a card
+     * @param player Player rolling the dice.
+     * @return Dice result.
      */
-    public RoundResult resolveRound() throws InvalidMoveException {
-        if (isOver()) throw new InvalidMoveException("A partida já terminou.");
-        if (!player1.hasChosen() || !player2.hasChosen()) {
-            throw new InvalidMoveException("Os dois jogadores têm de escolher uma carta.");
+    public int rollDice(Player player) {
+        if (player == null || player != getCurrentPlayer() ||
+                player.getChosenCard() == null) {
+            throw new IllegalStateException("Invalid move.");
         }
 
-        Card c1 = player1.getChosenCard();
-        Card c2 = player2.getChosenCard();
-        int d1 = dice.roll();
-        int d2 = dice.roll();
-        int bonus = config != null ? config.getDefenseBonus() : 0;
+        int value = dice.roll();
 
-        int f1 = c1.calculateStrength(d1, c2, bonus);
-        int f2 = c2.calculateStrength(d2, c1, bonus);
+        if (turn == 1) {
+            dice1 = value;
+        } else {
+            dice2 = value;
+        }
 
-        int dmg1 = hit(player1, player2, c1, c2, f1, f2);
-        int dmg2 = hit(player2, player1, c2, c1, f2, f1);
+        turn++;
+        return value;
+    }
 
-        RoundResult res = new RoundResult(currentRound, c1, c2, d1, d2, f1, f2, dmg1, dmg2);
+    /**
+     * Resolves combat, applies damage and advances to the next round.
+     */
+    public void resolveRound() {
+        if (isOver() || turn != 3) {
+            throw new IllegalStateException("Invalid round.");
+        }
+
+        Card card1 = player1.getChosenCard();
+        Card card2 = player2.getChosenCard();
+
+        int force1 = card1.calculateForce(dice1, getBonus(card1, card2));
+        int force2 = card2.calculateForce(dice2, getBonus(card2, card1));
+
+        if (force1 > force2) {
+            applyDamage(player1, player2, card1, card2);
+        } else if (force2 > force1) {
+            applyDamage(player2, player1, card2, card1);
+        }
+
+        card1.markAsUsed();
+        card2.markAsUsed();
+
+        player1.clearChoice();
+        player2.clearChoice();
+
         currentRound++;
-        if (currentRound == 6) {
+        turn = 1;
+
+        if (currentRound == 6 && !isOver()) {
             player1.resetCards();
             player2.resetCards();
         }
-        return res;
+
+        if (isOver()) {
+            finish();
+        }
     }
 
     /**
-     * Checks whether the match has concluded due to either character running out of HP
-     * or exceeding the maximum number of rounds.
+     * Calculates the defense bonus when applicable.
      *
-     * @return {@code true} if the match is over; {@code false} otherwise
+     * @param card Player's selected card.
+     * @param opponent Opponent's selected card.
+     * @return Defense bonus or zero.
+     */
+    private int getBonus(Card card, Card opponent) {
+        if (card instanceof DefenseCard && opponent instanceof AttackCard &&
+                card.getPowerType() == opponent.getPowerType()) {
+            return config.getDefenseBonus();
+        }
+
+        return 0;
+    }
+
+    /**
+     * Applies damage to the losing player and awards points.
+     *
+     * @param winner Winner of the round.
+     * @param loser Loser of the round.
+     * @param card Winning card.
+     * @param opponent Losing card.
+     */
+    private void applyDamage(Player winner, Player loser, Card card, Card opponent) {
+        int damage = card.calculateDamage();
+
+        if (card instanceof DefenseCard && opponent instanceof AttackCard) {
+            damage = 2;
+        }
+
+        damage = Math.min(damage, loser.getCharacter().getCurrentHp());
+
+        loser.getCharacter().takeDamage(damage);
+        winner.addPoints(damage);
+    }
+
+    /**
+     * Checks if the game has ended.
+     *
+     * @return True if a character has died or all rounds have been played.
      */
     public boolean isOver() {
-        return !player1.getCharacter().isAlive() || !player2.getCharacter().isAlive() || currentRound > MAX_ROUNDS;
+        return !player1.getCharacter().isAlive() ||
+                !player2.getCharacter().isAlive() ||
+                currentRound > config.getMaxRounds();
     }
 
     /**
-     * Determines the winner of the match by comparing both characters' remaining health points.
+     * Determines the winner of the game.
      *
-     * @return the {@link Player} with higher remaining HP, or {@code null} if both have equal HP
+     * @return Winning player, or null if the game is unfinished or tied.
      */
     public Player getWinner() {
+        if (!isOver()) {
+            return null;
+        }
+
         int hp1 = player1.getCharacter().getCurrentHp();
         int hp2 = player2.getCharacter().getCurrentHp();
-        if (hp1 == hp2) return null;
+
+        if (hp1 == hp2) {
+            return null;
+        }
+
         return hp1 > hp2 ? player1 : player2;
     }
 
     /**
-     * Finalizes a completed match by awarding the victory bonus to the winner
-     * and updating persistent high scores once.
-     *
-     * @throws IllegalStateException if called before the match has ended
+     * Awards victory points and updates the global score record.
      */
     public void finish() {
-        if (!isOver()) throw new IllegalStateException("A partida ainda não terminou.");
-        if (finished) return;
+        if (!isOver()) {
+            throw new IllegalStateException("Game is not over.");
+        }
 
-        finished = true;
+        if (finished) {
+            return;
+        }
+
         Player winner = getWinner();
-        if (winner != null) winner.addPoints(WIN_BONUS);
+
+        if (winner != null) {
+            winner.addPoints(10);
+        }
 
         if (scoreManager != null) {
             scoreManager.updateRecord(player1.getName(), player1.getPoints());
             scoreManager.updateRecord(player2.getName(), player2.getPoints());
         }
+
+        finished = true;
     }
 
     /**
-     * Returns the first player in the match.
-     *
-     * @return {@code player1}
+     * @return First player.
      */
-    public Player getPlayer1() { return player1; }
+    public Player getPlayer1() {
+        return player1;
+    }
 
     /**
-     * Returns the second player in the match.
-     *
-     * @return {@code player2}
+     * @return Second player.
      */
-    public Player getPlayer2() { return player2; }
+    public Player getPlayer2() {
+        return player2;
+    }
 
     /**
-     * Returns the active game configuration.
-     *
-     * @return the {@link GameConfiguration}, or {@code null} if none was provided
+     * @return Game configuration.
      */
-    public GameConfiguration getConfig() { return config; }
+    public GameConfiguration getConfig() {
+        return config;
+    }
 
     /**
-     * Returns the current round number, capped at {@link #MAX_ROUNDS}.
-     *
-     * @return the active round number between 1 and {@link #MAX_ROUNDS}
+     * @return Current round number.
      */
-    public int getCurrentRound() { return Math.min(currentRound, MAX_ROUNDS); }
+    public int getCurrentRound() {
+        return Math.min(currentRound, config.getMaxRounds());
+    }
 
     /**
-     * Applies damage from an attacker's card to the defender's character,
-     * awards the resulting points to the attacker, and clears the attacker's card choice.
-     *
-     * @param atk  the attacking {@link Player}
-     * @param def  the defending {@link Player}
-     * @param cAtk the {@link Card} played by the attacker
-     * @param cDef the {@link Card} played by the defender
-     * @param sAtk the computed combat strength of the attacker's card
-     * @param sDef the computed combat strength of the defender's card
-     * @return the actual damage dealt to the defender's character
+     * @return First player's dice result.
      */
-    private int hit(Player atk, Player def, Card cAtk, Card cDef, int sAtk, int sDef) {
-        int dmg = def.getCharacter().takeDamage(cAtk.calculateDamage(cDef, sAtk, sDef));
-        atk.addPoints(dmg);
-        atk.clearChoice();
-        return dmg;
+    public int getDice1() {
+        return dice1;
+    }
+
+    /**
+     * @return Second player's dice result.
+     */
+    public int getDice2() {
+        return dice2;
     }
 }

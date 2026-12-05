@@ -4,8 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Represents a player in the game, holding their name, associated {@link GameCharacter},
- * hand of {@link Card} objects, current card selection, and accumulated score.
+ * Represents a player, their character, cards and score.
  */
 public class Player {
 
@@ -16,11 +15,10 @@ public class Player {
     private GameCharacter character;
 
     /**
-     * Creates a new player with the specified name and character, initializing an empty hand
-     * and a score of zero.
+     * Creates a new player.
      *
-     * @param name      the display name of the player
-     * @param character the {@link GameCharacter} controlled by this player
+     * @param name Player's name.
+     * @param character Player's character.
      */
     public Player(String name, GameCharacter character) {
         this.name = name;
@@ -31,13 +29,17 @@ public class Player {
     }
 
     /**
-     * Selects a card from the player's hand at the given index and stores it as the active choice.
+     * Selects an available card.
      *
-     * @param index the zero-based position of the card in the player's hand
-     * @return the selected {@link Card}, or {@code null} if the index is out of bounds
+     * @param index Position of the card in the list.
+     * @return Selected card, or null if the selection is invalid.
      */
     public Card chooseCard(int index) {
         if (index < 0 || index >= cards.size()) {
+            return null;
+        }
+
+        if (!cards.get(index).isAvailable()) {
             return null;
         }
 
@@ -46,69 +48,62 @@ public class Player {
     }
 
     /**
-     * Clears the player's currently selected card.
+     * Clears the currently selected card.
      */
     public void clearChoice() {
         chosenCard = null;
     }
 
     /**
-     * Removes all cards from the player's hand and clears the current card choice.
+     * Makes all cards available again and clears the current selection.
      */
     public void resetCards() {
-        cards.clear();
+        for (Card card : cards) {
+            card.reset();
+        }
+
         chosenCard = null;
     }
 
     /**
-     * Adds the specified number of points to the player's total score.
+     * Adds points to the player's score.
      *
-     * @param points the points to add to the current score
+     * @param points Points to add.
      */
     public void addPoints(int points) {
         this.points += points;
     }
 
     /**
-     * Returns the player's display name.
-     *
-     * @return the player's name
+     * @return Player's name.
      */
     public String getName() {
         return name;
     }
 
     /**
-     * Returns the character controlled by this player.
-     *
-     * @return the player's {@link GameCharacter}
+     * @return Player's character.
      */
     public GameCharacter getCharacter() {
         return character;
     }
 
     /**
-     * Returns the list of cards currently in the player's hand.
-     *
-     * @return the {@link List} of {@link Card} objects
+     * @return Player's list of cards.
      */
     public List<Card> getCards() {
         return cards;
     }
 
     /**
-     * Returns the player's accumulated score.
-     *
-     * @return the current points total
+     * @return Player's current score.
      */
     public int getPoints() {
         return points;
     }
 
     /**
-     * Returns the card currently chosen by this player for the active round.
-     *
-     * @return the chosen {@link Card}, or {@code null} if no card has been selected
+     * @return Currently selected card.
      */
     public Card getChosenCard() {
         return chosenCard;
