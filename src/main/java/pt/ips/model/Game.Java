@@ -2,6 +2,7 @@ package model;
 
 import enums.PowerType;
 import exceptions.InvalidMoveException;
+import pt.ips.model.*;
 
 import java.util.List;
 
