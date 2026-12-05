@@ -1,0 +1,37 @@
+.victory-screen {
+    -fx-background-color: #211b19;
+    -fx-font-family: "Irish Grover";
+    -fx-font-size: 24px;
+}
+.victory-board { -fx-background-color: white; }
+.castle {
+    -fx-background-image: url("../images/menu-background.png");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+}
+.victory-board .label { -fx-text-fill: white; }
+.victory-board .label .text {
+    -fx-stroke: black;
+    -fx-stroke-type: outside;
+    -fx-stroke-width: 0.055em;
+    -fx-stroke-line-join: round;
+}
+.points, #recordScore { -fx-alignment: center; }
+.points { -fx-font-size: 32px; }
+#recordScore {
+    -fx-font-family: "Inika";
+    -fx-font-size: 28px;
+}
+.victory-board .button {
+    -fx-background-color: transparent;
+    -fx-background-size: 100% 100%;
+    -fx-background-repeat: no-repeat;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+#newGameButton { -fx-background-image: url("../images/victory/new-game.png"); }
+#menuButton { -fx-background-image: url("../images/victory/back-to-menu.png"); }
+.victory-board .button:hover, .victory-board .button:focused {
+    -fx-effect: dropshadow(gaussian, #fff1a7, 5, 0.6, 0, 0);
+}

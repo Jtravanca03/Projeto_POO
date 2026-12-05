@@ -68,17 +68,20 @@ public class App extends Application {
      * reapplies proportional scaling, and requests focus on the new view.
      *
      * @param fxml the base name of the FXML file (without the {@code .fxml} extension)
+     * @return the loader for the displayed view, giving access to its controller
      * @throws IOException if the target FXML resource cannot be found or loaded
      */
-    public static void setRoot(String fxml) throws IOException {
+    public static FXMLLoader setRoot(String fxml) throws IOException {
 
-        currentView = loadFXML(fxml);
+        FXMLLoader loader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
+        currentView = loader.load();
         currentView.setManaged(false);
 
         viewport.getChildren().setAll(currentView);
 
         resizeView();
         currentView.requestFocus();
+        return loader;
     }
 
     /**
@@ -168,22 +171,6 @@ public class App extends Application {
      */
     public static String getPlayerTwoName() {
         return playerTwoName;
-    }
-
-    /**
-     * Loads an FXML layout file from the {@code pt.ips} resource package.
-     *
-     * @param fxml the base name of the FXML file (without the {@code .fxml} extension)
-     * @return the loaded root {@link Region} node
-     * @throws IOException if the FXML file cannot be located or parsed
-     */
-    private static Region loadFXML(String fxml) throws IOException {
-
-        FXMLLoader fxmlLoader = new FXMLLoader(
-                App.class.getResource(fxml + ".fxml")
-        );
-
-        return fxmlLoader.load();
     }
 
     /**

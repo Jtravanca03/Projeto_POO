@@ -146,7 +146,7 @@ public class GameController {
         rightWaiting.setVisible(false);
         roll.setVisible(false);
         next.setVisible(true);
-        next.setText(game.isOver() ? "Voltar ao menu" : "Próxima ronda");
+        next.setText(game.isOver() ? "Ver resultado" : "Próxima ronda");
         if (game.isOver()) {
             Player winner = game.getWinner();
             winnerLabel.setText(winner == null ? "Empate!" : "Vencedor: " + winner.getName());
@@ -162,7 +162,8 @@ public class GameController {
     @FXML
     private void continueGame() throws IOException {
         if (game.isOver()) {
-            App.setRoot("menu");
+            VictoryController victory = App.setRoot("victory").getController();
+            victory.showResults(game);
         } else {
             showTurn();
         }
