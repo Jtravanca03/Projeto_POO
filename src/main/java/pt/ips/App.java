@@ -13,8 +13,9 @@ import pt.ips.model.GameConfiguration;
 import java.io.IOException;
 
 /**
- * Main class responsible for launching the application,
- * managing navigation and scaling the interface.
+ * Main JavaFX application entry point responsible for initializing the primary stage,
+ * managing view navigation between FXML screens, dynamically scaling the viewport,
+ * and holding shared session state such as {@link GameConfiguration} and player names.
  */
 public class App extends Application {
 
@@ -30,6 +31,13 @@ public class App extends Application {
     private static String playerOneName;
     private static String playerTwoName;
 
+    /**
+     * Initializes the primary JavaFX stage, configures proportional viewport resizing,
+     * loads the initial menu view, and displays the window in full-screen mode.
+     *
+     * @param stage the primary {@link Stage} provided by the JavaFX runtime
+     * @throws IOException if the initial {@code menu.fxml} view cannot be loaded
+     */
     @Override
     public void start(Stage stage) throws IOException {
 
@@ -56,10 +64,11 @@ public class App extends Application {
     }
 
     /**
-     * Changes the current application view.
+     * Replaces the active screen inside the root viewport with the specified FXML view,
+     * reapplies proportional scaling, and requests focus on the new view.
      *
-     * @param fxml The name of the FXML file.
-     * @throws IOException If the view cannot be loaded.
+     * @param fxml the base name of the FXML file (without the {@code .fxml} extension)
+     * @throws IOException if the target FXML resource cannot be found or loaded
      */
     public static void setRoot(String fxml) throws IOException {
 
@@ -73,7 +82,8 @@ public class App extends Application {
     }
 
     /**
-     * Scales the current view while preserving its proportions.
+     * Scales and centers the active view within the viewport while preserving
+     * the base aspect ratio ({@value #BASE_WIDTH}x{@value #BASE_HEIGHT}).
      */
     private static void resizeView() {
 
@@ -108,9 +118,9 @@ public class App extends Application {
     }
 
     /**
-     * Stores the selected game configuration.
+     * Stores the active game difficulty configuration and resets any previously entered player names.
      *
-     * @param configuration The selected configuration.
+     * @param configuration the selected {@link GameConfiguration}
      */
     public static void setGameConfiguration(
             GameConfiguration configuration) {
@@ -121,19 +131,19 @@ public class App extends Application {
     }
 
     /**
-     * Returns the selected game configuration.
+     * Returns the currently selected game configuration.
      *
-     * @return The current configuration.
+     * @return the active {@link GameConfiguration}, or {@code null} if none has been set
      */
     public static GameConfiguration getGameConfiguration() {
         return gameConfiguration;
     }
 
     /**
-     * Stores the names of both players.
+     * Stores the display names of both players for the upcoming match.
      *
-     * @param firstName The first player's name.
-     * @param secondName The second player's name.
+     * @param firstName  the first player's name
+     * @param secondName the second player's name
      */
     public static void setPlayerNames(
             String firstName, String secondName) {
@@ -143,23 +153,30 @@ public class App extends Application {
     }
 
     /**
-     * Returns the first player's name.
+     * Returns the stored display name of the first player.
      *
-     * @return The first player's name.
+     * @return the first player's name, or {@code null} if not yet set
      */
     public static String getPlayerOneName() {
         return playerOneName;
     }
 
     /**
-     * Returns the second player's name.
+     * Returns the stored display name of the second player.
      *
-     * @return The second player's name.
+     * @return the second player's name, or {@code null} if not yet set
      */
     public static String getPlayerTwoName() {
         return playerTwoName;
     }
 
+    /**
+     * Loads an FXML layout file from the {@code pt.ips} resource package.
+     *
+     * @param fxml the base name of the FXML file (without the {@code .fxml} extension)
+     * @return the loaded root {@link Region} node
+     * @throws IOException if the FXML file cannot be located or parsed
+     */
     private static Region loadFXML(String fxml) throws IOException {
 
         FXMLLoader fxmlLoader = new FXMLLoader(
@@ -169,6 +186,11 @@ public class App extends Application {
         return fxmlLoader.load();
     }
 
+    /**
+     * Launches the JavaFX application.
+     *
+     * @param args command-line arguments passed to the application
+     */
     public static void main(String[] args) {
         launch();
     }

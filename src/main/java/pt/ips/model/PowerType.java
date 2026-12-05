@@ -1,9 +1,17 @@
 package pt.ips.model;
 
 /**
- * Represents the power types of the cards.
+ * Defines the elemental or combat power categories associated with game cards.
  */
 public enum PowerType {
+
+    /**
+     * Physical attack damage power type.
+     */
     AD,
+
+    /**
+     * Magical ability power type.
+     */
     AP
 }
