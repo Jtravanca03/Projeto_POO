@@ -1,50 +1,66 @@
+package pt.ips.model;
 
+import java.util.List;
+import java.util.ArrayList;
+
+/**
+ * Represents a player in the game.
+ */
 public class Player {
 
-    private String name ; 
-    private list<card > cards ; 
-    private int points ; 
-    private card chosenCard;
-    private Character character ; 
+    private String name;
+    private List<Card> cards;
+    private int points;
+    private Card chosenCard;
+    private GameCharacter character;
 
-
-    public Player(String name, Character character) {
+    public Player(String name, GameCharacter character) {
         this.name = name;
         this.character = character;
         this.cards = new ArrayList<>();
         this.points = 0;
         this.chosenCard = null;
     }
+
+    /**
+     * Selects a card from the player's hand.
+     */
     public Card chooseCard(int index) {
-        if (cards == null || index < 0 || index >= cards.size()) {
+        if (index < 0 || index >= cards.size()) {
             return null;
         }
-        this.chosenCard = cards.get(index);
-        return this.chosenCard;
+
+        chosenCard = cards.get(index);
+        return chosenCard;
     }
 
+    /**
+     * Clears the selected card.
+     */
     public void clearChoice() {
-        this.chosenCard = null;
+        chosenCard = null;
     }
 
+    /**
+     * Clears the player's cards.
+     */
     public void resetCards() {
-        if (this.cards != null) {
-            this.cards.clear();
-        }
-        this.chosenCard = null;
+        cards.clear();
+        chosenCard = null;
     }
 
+    /**
+     * Adds points to the player's score.
+     */
     public void addPoints(int points) {
         this.points += points;
     }
 
-
-    // Getters e setters úteis para o resto do jogo
     public String getName() {
         return name;
     }
 
-    public Character getCharacter() {
+    public GameCharacter getCharacter() {
         return character;
     }
 
@@ -60,5 +76,3 @@ public class Player {
         return chosenCard;
     }
 }
-
-
