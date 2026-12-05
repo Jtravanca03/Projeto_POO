@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="pt.ips.controller.GameController" onKeyPressed="#onKeyPressed"
+           focusTraversable="true" prefWidth="924" prefHeight="520"
+           styleClass="battle-screen" stylesheets="@../../css/game.css">
+    <!-- Four layout units per pixel of the original 231 by 130 battle design. -->
+    <Pane prefWidth="924" prefHeight="520" maxWidth="-Infinity" maxHeight="-Infinity" styleClass="arena">
+        <Region layoutX="34" layoutY="22" prefWidth="362" prefHeight="104" styleClass="left-banner"/>
+        <Region layoutX="522" layoutY="22" prefWidth="362" prefHeight="104" styleClass="right-banner"/>
+        <Label fx:id="leftScore" layoutX="273" layoutY="23" prefWidth="102" prefHeight="72" styleClass="score"/>
+        <Label fx:id="rightScore" layoutX="769" layoutY="23" prefWidth="102" prefHeight="72" styleClass="score"/>
+        <Label fx:id="leftHp" layoutX="136" layoutY="94" prefWidth="75" prefHeight="31" styleClass="hp"/>
+        <Label fx:id="leftName" layoutX="211" layoutY="94" prefWidth="137" prefHeight="31" styleClass="name"/>
+        <Label fx:id="rightName" layoutX="566" layoutY="94" prefWidth="137" prefHeight="31" styleClass="name"/>
+        <Label fx:id="rightHp" layoutX="703" layoutY="94" prefWidth="75" prefHeight="31" styleClass="hp"/>
+
+        <ImageView layoutX="410" layoutY="23" fitWidth="104" preserveRatio="true">
+            <image><Image url="@../../images/battle/versus.png"/></image>
+        </ImageView>
+        <Label fx:id="roundLabel" layoutX="388" layoutY="88" prefWidth="148" prefHeight="44" styleClass="round"/>
+        <Label fx:id="winnerLabel" layoutX="176" layoutY="132" prefWidth="572" prefHeight="34" styleClass="winner"/>
+
+        <StackPane fx:id="leftFighter" layoutX="50" layoutY="156" prefWidth="344" prefHeight="308" alignment="BOTTOM_CENTER"/>
+        <StackPane fx:id="rightFighter" layoutX="534" layoutY="156" prefWidth="344" prefHeight="308" alignment="BOTTOM_CENTER"/>
+
+        <Region fx:id="leftWaiting" layoutX="18" layoutY="390" prefWidth="400" prefHeight="104" styleClass="waiting"/>
+        <Region fx:id="rightWaiting" layoutX="506" layoutY="390" prefWidth="400" prefHeight="104" styleClass="waiting"/>
+        <Button fx:id="roll" layoutX="392" layoutY="400" prefWidth="140" prefHeight="104"
+                styleClass="roll" accessibleText="Lançar" onAction="#rollDice"/>
+        <HBox fx:id="hand" layoutY="390" prefWidth="400" prefHeight="104" spacing="12" styleClass="hand"/>
+        <Label fx:id="leftResult" layoutX="18" layoutY="459" prefWidth="384" prefHeight="40" styleClass="result"/>
+        <Label fx:id="rightResult" layoutX="522" layoutY="459" prefWidth="384" prefHeight="40" styleClass="result"/>
+        <Button fx:id="next" layoutX="410" layoutY="449" prefWidth="104" prefHeight="53"
+                styleClass="next" wrapText="true" onAction="#continueGame"/>
+    </Pane>
+</StackPane>

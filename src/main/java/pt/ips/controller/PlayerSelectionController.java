@@ -2,7 +2,7 @@ package pt.ips.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -16,20 +16,11 @@ import java.io.IOException;
  */
 public class PlayerSelectionController {
 
-    @FXML
-    private TextField playerOneField;
+    @FXML private TextField playerOneField;
+    @FXML private TextField playerTwoField;
 
-    @FXML
-    private TextField playerTwoField;
-
-    @FXML
-    private Button playerOneButton;
-
-    @FXML
-    private Button playerTwoButton;
-
-    @FXML
-    private Label statusLabel;
+    @FXML private Button playerOneButton;
+    @FXML private Button playerTwoButton;
 
     private boolean playerOneReady = false;
     private boolean playerTwoReady = false;
@@ -38,10 +29,9 @@ public class PlayerSelectionController {
      * Confirms or cancels the first player's readiness.
      */
     @FXML
-    private void onPlayerOneReady() {
+    private void onPlayerOneReady() throws IOException {
 
         if (playerOneReady) {
-
             playerOneReady = false;
             playerOneField.setEditable(true);
 
@@ -58,23 +48,19 @@ public class PlayerSelectionController {
 
         String name = playerOneField.getText().trim();
 
-        if (name.isEmpty()) {
-            statusLabel.setText(
-                    "O Jogador 1 deve introduzir um nome.");
+        if (!validName(name)) {
+            showError("O Jogador 1 deve introduzir um nome válido.");
             return;
         }
 
         if (playerTwoReady &&
-                name.equalsIgnoreCase(
-                        playerTwoField.getText().trim())) {
-
-            statusLabel.setText("Os nomes devem ser diferentes.");
+                name.equalsIgnoreCase(playerTwoField.getText().trim())) {
+            showError("Os nomes devem ser diferentes.");
             return;
         }
 
         playerOneField.setText(name);
         playerOneReady = true;
-
         playerOneField.setEditable(false);
 
         playerOneButton.getStyleClass().add("cancel-blue");
@@ -87,10 +73,9 @@ public class PlayerSelectionController {
      * Confirms or cancels the second player's readiness.
      */
     @FXML
-    private void onPlayerTwoReady() {
+    private void onPlayerTwoReady() throws IOException {
 
         if (playerTwoReady) {
-
             playerTwoReady = false;
             playerTwoField.setEditable(true);
 
@@ -107,23 +92,19 @@ public class PlayerSelectionController {
 
         String name = playerTwoField.getText().trim();
 
-        if (name.isEmpty()) {
-            statusLabel.setText(
-                    "O Jogador 2 deve introduzir um nome.");
+        if (!validName(name)) {
+            showError("O Jogador 2 deve introduzir um nome válido.");
             return;
         }
 
         if (playerOneReady &&
-                name.equalsIgnoreCase(
-                        playerOneField.getText().trim())) {
-
-            statusLabel.setText("Os nomes devem ser diferentes.");
+                name.equalsIgnoreCase(playerOneField.getText().trim())) {
+            showError("Os nomes devem ser diferentes.");
             return;
         }
 
         playerTwoField.setText(name);
         playerTwoReady = true;
-
         playerTwoField.setEditable(false);
 
         playerTwoButton.getStyleClass().add("cancel-red");
@@ -133,51 +114,44 @@ public class PlayerSelectionController {
     }
 
     /**
-     * Checks the readiness of both players.
+     * Starts the match when both players are ready.
+     *
+     * @throws IOException If the game view cannot be loaded.
      */
-    private void checkPlayers() {
-
+    private void checkPlayers() throws IOException {
         if (playerOneReady && playerTwoReady) {
-
             App.setPlayerNames(
                     playerOneField.getText(),
                     playerTwoField.getText()
             );
 
-            statusLabel.setText(
-                    "Ambos os jogadores estão prontos!");
-
-            System.out.println(
-                    "Player 1: " + App.getPlayerOneName());
-
-            System.out.println(
-                    "Player 2: " + App.getPlayerTwoName());
-
-            System.out.println("Both players are ready!");
-
-        } else if (playerOneReady) {
-
-            statusLabel.setText("À espera do Jogador 2...");
-
-        } else if (playerTwoReady) {
-
-            statusLabel.setText("À espera do Jogador 1...");
-
-        } else {
-
-            statusLabel.setText("Introduzam os vossos nomes.");
+            App.setRoot("game");
         }
+    }
+
+    /**
+     * Validates a name for the game and score file.
+     */
+    private boolean validName(String name) {
+        return !name.isBlank() && !name.contains(";") &&
+                !name.contains("\n") && !name.contains("\r");
+    }
+
+    /**
+     * Displays a validation error.
+     */
+    private void showError(String message) {
+        new Alert(Alert.AlertType.WARNING, message).showAndWait();
     }
 
     /**
      * Returns to difficulty selection when Escape is pressed.
      *
-     * @param event The keyboard event.
+     * @param event Keyboard event.
      * @throws IOException If the view cannot be loaded.
      */
     @FXML
     private void onKeyPressed(KeyEvent event) throws IOException {
-
         if (event.getCode() == KeyCode.ESCAPE) {
             event.consume();
             App.setRoot("difficulty");

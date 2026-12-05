@@ -83,7 +83,7 @@ public class App extends Application {
 
     /**
      * Scales and centers the active view within the viewport while preserving
-     * the base aspect ratio ({@value #BASE_WIDTH}x{@value #BASE_HEIGHT}).
+     * the design proportions declared by the view.
      */
     private static void resizeView() {
 
@@ -98,10 +98,10 @@ public class App extends Application {
             return;
         }
 
-        double scale = Math.min(
-                width / BASE_WIDTH,
-                height / BASE_HEIGHT
-        );
+        double designWidth = currentView.getPrefWidth();
+        double designHeight = currentView.getPrefHeight();
+        double scale = Math.min(width / (designWidth > 0 ? designWidth : BASE_WIDTH),
+                height / (designHeight > 0 ? designHeight : BASE_HEIGHT));
 
         double viewWidth = width / scale;
         double viewHeight = height / scale;

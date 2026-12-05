@@ -1,0 +1,60 @@
+.battle-screen {
+    -fx-background-color: #211b19;
+    -fx-font-family: "Irish Grover";
+}
+.arena, .left-banner, .right-banner, .hand, .waiting, .roll {
+    -fx-background-size: 100% 100%;
+    -fx-background-repeat: no-repeat;
+}
+.arena { -fx-background-image: url("../images/battle/arena.png"); }
+.left-banner { -fx-background-image: url("../images/battle/points-right.png"); }
+.right-banner { -fx-background-image: url("../images/battle/points-left.png"); }
+.hand {
+    -fx-background-image: url("../images/battle/deck-normal.png");
+    -fx-padding: 2 0 0 16;
+}
+.waiting { -fx-background-image: url("../images/battle/deck-hidden.png"); }
+
+.arena .label {
+    -fx-text-fill: white;
+    -fx-alignment: center;
+}
+.arena .label .text {
+    -fx-stroke: black;
+    -fx-stroke-type: outside;
+    -fx-stroke-line-join: round;
+    -fx-stroke-width: 0.055em;
+}
+.score { -fx-font-size: 52px; }
+.round, .winner { -fx-font-size: 26px; }
+.name { -fx-font-size: 16px; }
+.hp {
+    -fx-font-family: "Inika";
+    -fx-font-size: 20px;
+}
+
+.card, .roll {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+.card:hover, .card:focused, .card.selected, .roll:focused, .next:focused {
+    -fx-effect: dropshadow(gaussian, #ffdb62, 6, 0.8, 0, 0);
+}
+.card:disabled { -fx-opacity: 0.35; }
+.roll {
+    -fx-background-image: url("../images/battle/roll-button.png");
+    -fx-background-insets: 0;
+}
+.roll:disabled { -fx-opacity: 0.72; }
+.result, .next {
+    -fx-background-color: rgba(48, 33, 27, 0.94);
+    -fx-background-radius: 6;
+    -fx-font-size: 17px;
+}
+.next {
+    -fx-text-fill: #fff3cc;
+    -fx-text-alignment: center;
+    -fx-padding: 3;
+    -fx-cursor: hand;
+}
