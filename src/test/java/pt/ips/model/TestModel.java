@@ -10,7 +10,7 @@ public class TestModel {
                 && normal.getDefenseBonus() == 2, "Dificuldade normal");
         check(hard.getDifficulty().equals("Hard") && hard.getInitialHp() == 20
                 && hard.getDefenseBonus() == 1, "Dificuldade difícil");
-        for (GameConfiguration config : new GameConfiguration[]{normal, hard}) {
+        for (GameConfiguration config : new GameConfiguration[] { normal, hard }) {
             check(config.getMaxRounds() == 10 && config.getCardsPerPlayer() == 5,
                     "Número de rondas e cartas");
         }

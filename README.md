@@ -44,3 +44,21 @@ Execute `mvn test` e, em seguida, a classe de testes de consola:
 ## Docente
 
 Leandro Francisco
+
+## Créditos e recursos gráficos
+
+### Imagens e ilustrações
+
+- Fundo do menu principal: [A fantasy Castle](https://www.deviantart.com/pikswell/art/A-fantasy-Castle-949820428), de Pikswell (2023), sob a licença [CC BY-NC-ND 3.0](https://creativecommons.org/licenses/by-nc-nd/3.0/).
+- Ilustrações das personagens, cartas, arena e outros elementos gráficos: gerados com recurso ao ChatGPT (OpenAI).
+
+### Design
+
+- Interface gráfica desenvolvida pelo grupo através do Figma.
+
+### Tipografia
+
+- [Irish Grover](https://fonts.google.com/specimen/Irish+Grover)
+- [Inika](https://fonts.google.com/specimen/Inika)
+
+O projeto foi desenvolvido para fins académicos e não comerciais.
