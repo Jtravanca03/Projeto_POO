@@ -6,7 +6,7 @@
 <StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="pt.ips.controller.GameController" onKeyPressed="#onKeyPressed"
            focusTraversable="true" prefWidth="924" prefHeight="520"
-           styleClass="battle-screen" stylesheets="@../../css/game.css">
+           styleClass="battle-screen" stylesheets="@../css/game.css">
     <!-- Four layout units per pixel of the original 231 by 130 battle design. -->
     <Pane prefWidth="924" prefHeight="520" maxWidth="-Infinity" maxHeight="-Infinity" styleClass="arena">
         <Region layoutX="34" layoutY="22" prefWidth="362" prefHeight="104" styleClass="left-banner"/>
@@ -19,7 +19,7 @@
         <Label fx:id="rightHp" layoutX="703" layoutY="94" prefWidth="75" prefHeight="31" styleClass="hp"/>
 
         <ImageView layoutX="410" layoutY="23" fitWidth="104" preserveRatio="true">
-            <image><Image url="@../../images/battle/versus.png"/></image>
+            <image><Image url="@../images/battle/versus.png"/></image>
         </ImageView>
         <Label fx:id="roundLabel" layoutX="388" layoutY="88" prefWidth="148" prefHeight="44" styleClass="round"/>
         <Label fx:id="winnerLabel" layoutX="176" layoutY="132" prefWidth="572" prefHeight="34" styleClass="winner"/>

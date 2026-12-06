@@ -1,6 +1,9 @@
 # Maven generated files
 target/
 
+# Local high score
+/scores.txt
+
 # Compiled Java files
 *.class
 

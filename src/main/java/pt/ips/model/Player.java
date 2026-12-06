@@ -1,6 +1,5 @@
 package pt.ips.model;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -8,11 +7,11 @@ import java.util.List;
  */
 public class Player {
 
-    private String name;
-    private List<Card> cards;
+    private final String name;
+    private final List<Card> cards;
     private int points;
     private Card chosenCard;
-    private GameCharacter character;
+    private final GameCharacter character;
 
     /**
      * Creates a new player.
@@ -23,41 +22,46 @@ public class Player {
     public Player(String name, GameCharacter character) {
         this.name = name;
         this.character = character;
-        this.cards = new ArrayList<>();
-        this.points = 0;
-        this.chosenCard = null;
+        this.cards = List.of(
+                new AttackCard("Cavaleiro", 5, PowerType.AD),
+                new AttackCard("Mago", 5, PowerType.AP),
+                new DefenseCard("Rei", 5, PowerType.AP),
+                new AttackCard("Dragão", 6, PowerType.AP),
+                new DefenseCard("Gigante", 5, PowerType.AD)
+        );
+    }
+
+    /** Checks whether a player name can be displayed and saved in the score file. */
+    public static boolean isValidName(String name) {
+        return name != null && !name.isBlank() && !name.contains(";")
+                && !name.contains("\n") && !name.contains("\r");
     }
 
     /**
      * Selects an available card.
      *
      * @param index Position of the card in the list.
-     * @return Selected card, or null if the selection is invalid.
+     * @throws IllegalArgumentException if the index is invalid or the card was used
      */
-    public Card chooseCard(int index) {
-        if (index < 0 || index >= cards.size()) {
-            return null;
-        }
-
-        if (!cards.get(index).isAvailable()) {
-            return null;
+    void chooseCard(int index) {
+        if (index < 0 || index >= cards.size() || !cards.get(index).isAvailable()) {
+            throw new IllegalArgumentException("Esta carta não está disponível.");
         }
 
         chosenCard = cards.get(index);
-        return chosenCard;
     }
 
     /**
      * Clears the currently selected card.
      */
-    public void clearChoice() {
+    void clearChoice() {
         chosenCard = null;
     }
 
     /**
      * Makes all cards available again and clears the current selection.
      */
-    public void resetCards() {
+    void resetCards() {
         for (Card card : cards) {
             card.reset();
         }
@@ -70,7 +74,7 @@ public class Player {
      *
      * @param points Points to add.
      */
-    public void addPoints(int points) {
+    void addPoints(int points) {
         this.points += points;
     }
 

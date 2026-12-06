@@ -7,7 +7,6 @@ package pt.ips.model;
 public class GameCharacter {
 
     private int currentHp;
-    private int maxHp;
 
     /**
      * Creates a character with full health.
@@ -17,10 +16,9 @@ public class GameCharacter {
      */
     public GameCharacter(int maxHp) {
         if (maxHp <= 0) {
-            throw new IllegalArgumentException("Invalid Maximum HP");
+            throw new IllegalArgumentException("Os pontos de vida iniciais têm de ser positivos.");
         }
 
-        this.maxHp = maxHp;
         this.currentHp = maxHp;
     }
 
@@ -34,15 +32,6 @@ public class GameCharacter {
     }
 
     /**
-     * Returns the maximum health points of the character.
-     *
-     * @return The maximum health points.
-     */
-    public int getMaxHp() {
-        return maxHp;
-    }
-
-    /**
      * Reduces the character's current health points.
      * Health points cannot fall below zero.
      *
@@ -51,14 +40,10 @@ public class GameCharacter {
      */
     public void takeDamage(int damage) {
         if (damage < 0) {
-            throw new IllegalArgumentException("Invalid Damage");
+            throw new IllegalArgumentException("O dano não pode ser negativo.");
         }
 
-        currentHp = currentHp - damage;
-
-        if (currentHp < 0) {
-            currentHp = 0;
-        }
+        currentHp = Math.max(0, currentHp - damage);
     }
 
     /**

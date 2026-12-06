@@ -1,6 +1,5 @@
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
@@ -11,7 +10,7 @@
 <BorderPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="pt.ips.controller.PlayerSelectionController"
-            stylesheets="@../../css/players.css"
+            stylesheets="@../css/setup.css, @../css/players.css"
             styleClass="players-background"
             onKeyPressed="#onKeyPressed"
             focusTraversable="true"
@@ -24,14 +23,14 @@
             <ImageView fitWidth="180"
                        preserveRatio="true">
                 <image>
-                    <Image url="@../../images/logo.png"/>
+                    <Image url="@../images/shared/logo.png"/>
                 </image>
             </ImageView>
 
             <ImageView fitWidth="340"
                        preserveRatio="true">
                 <image>
-                    <Image url="@../../images/players-title.png"/>
+                    <Image url="@../images/players/players-title.png"/>
                 </image>
             </ImageView>
 
@@ -55,7 +54,7 @@
                            preserveRatio="false"
                            mouseTransparent="true">
                     <image>
-                        <Image url="@../../images/player-one-title.png"/>
+                        <Image url="@../images/players/player-one-title.png"/>
                     </image>
                 </ImageView>
 
@@ -75,7 +74,7 @@
                         prefHeight="45.35"
                         accessibleText="Jogador 1 pronto"
                         styleClass="ready-button"
-                        onAction="#onPlayerOneReady"/>
+                        onAction="#onReady"/>
 
             </Pane>
 
@@ -93,7 +92,7 @@
                            preserveRatio="false"
                            mouseTransparent="true">
                     <image>
-                        <Image url="@../../images/player-two-title.png"/>
+                        <Image url="@../images/players/player-two-title.png"/>
                     </image>
                 </ImageView>
 
@@ -113,7 +112,7 @@
                         prefHeight="45.35"
                         accessibleText="Jogador 2 pronto"
                         styleClass="ready-button"
-                        onAction="#onPlayerTwoReady"/>
+                        onAction="#onReady"/>
 
             </Pane>
 

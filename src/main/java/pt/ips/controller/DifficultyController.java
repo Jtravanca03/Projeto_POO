@@ -40,13 +40,8 @@ public class DifficultyController {
      * @param difficulty The selected difficulty.
      * @throws IOException If the next view cannot be loaded.
      */
-    private void selectDifficulty(String difficulty)
-            throws IOException {
-
-        GameConfiguration config =
-                new GameConfiguration(difficulty);
-
-        App.setGameConfiguration(config);
+    private void selectDifficulty(String difficulty) throws IOException {
+        App.setGameConfiguration(new GameConfiguration(difficulty));
         App.setRoot("players");
     }
 

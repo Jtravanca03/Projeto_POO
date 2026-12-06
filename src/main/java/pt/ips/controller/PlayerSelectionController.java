@@ -1,5 +1,6 @@
 package pt.ips.controller;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Alert;
@@ -8,6 +9,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
 import pt.ips.App;
+import pt.ips.model.Player;
 
 import java.io.IOException;
 
@@ -20,128 +22,53 @@ public class PlayerSelectionController {
     @FXML private TextField playerTwoField;
 
     @FXML private Button playerOneButton;
-    @FXML private Button playerTwoButton;
 
-    private boolean playerOneReady = false;
-    private boolean playerTwoReady = false;
-
-    /**
-     * Confirms or cancels the first player's readiness.
-     */
+    /** Confirms a name or makes it editable again when the player cancels. */
     @FXML
-    private void onPlayerOneReady() throws IOException {
+    private void onReady(ActionEvent event) throws IOException {
+        Button button = (Button) event.getSource();
+        boolean first = button == playerOneButton;
+        TextField field = first ? playerOneField : playerTwoField;
+        TextField other = first ? playerTwoField : playerOneField;
+        String player = first ? "Jogador 1" : "Jogador 2";
 
-        if (playerOneReady) {
-            playerOneReady = false;
-            playerOneField.setEditable(true);
-
-            playerOneButton.getStyleClass().remove("cancel-blue");
-            playerOneButton.setAccessibleText("Jogador 1 pronto");
-
-            App.setPlayerNames(null, null);
-
-            playerOneField.requestFocus();
-            checkPlayers();
-
+        if (!field.isEditable()) {
+            field.setEditable(true);
+            button.getStyleClass().remove("cancel");
+            button.setAccessibleText(player + " pronto");
+            field.requestFocus();
             return;
         }
 
-        String name = playerOneField.getText().trim();
-
-        if (!validName(name)) {
-            showError("O Jogador 1 deve introduzir um nome válido.");
+        String name = field.getText().trim();
+        if (!Player.isValidName(name)) {
+            showError("O " + player + " deve introduzir um nome válido.");
             return;
         }
-
-        if (playerTwoReady &&
-                name.equalsIgnoreCase(playerTwoField.getText().trim())) {
+        if (!other.isEditable() && name.equalsIgnoreCase(other.getText())) {
             showError("Os nomes devem ser diferentes.");
             return;
         }
 
-        playerOneField.setText(name);
-        playerOneReady = true;
-        playerOneField.setEditable(false);
+        field.setText(name);
+        field.setEditable(false);
+        button.getStyleClass().add("cancel");
+        button.setAccessibleText("Cancelar " + player);
 
-        playerOneButton.getStyleClass().add("cancel-blue");
-        playerOneButton.setAccessibleText("Cancelar Jogador 1");
-
-        checkPlayers();
-    }
-
-    /**
-     * Confirms or cancels the second player's readiness.
-     */
-    @FXML
-    private void onPlayerTwoReady() throws IOException {
-
-        if (playerTwoReady) {
-            playerTwoReady = false;
-            playerTwoField.setEditable(true);
-
-            playerTwoButton.getStyleClass().remove("cancel-red");
-            playerTwoButton.setAccessibleText("Jogador 2 pronto");
-
-            App.setPlayerNames(null, null);
-
-            playerTwoField.requestFocus();
-            checkPlayers();
-
-            return;
-        }
-
-        String name = playerTwoField.getText().trim();
-
-        if (!validName(name)) {
-            showError("O Jogador 2 deve introduzir um nome válido.");
-            return;
-        }
-
-        if (playerOneReady &&
-                name.equalsIgnoreCase(playerOneField.getText().trim())) {
-            showError("Os nomes devem ser diferentes.");
-            return;
-        }
-
-        playerTwoField.setText(name);
-        playerTwoReady = true;
-        playerTwoField.setEditable(false);
-
-        playerTwoButton.getStyleClass().add("cancel-red");
-        playerTwoButton.setAccessibleText("Cancelar Jogador 2");
-
-        checkPlayers();
-    }
-
-    /**
-     * Starts the match when both players are ready.
-     *
-     * @throws IOException If the game view cannot be loaded.
-     */
-    private void checkPlayers() throws IOException {
-        if (playerOneReady && playerTwoReady) {
-            App.setPlayerNames(
-                    playerOneField.getText(),
-                    playerTwoField.getText()
-            );
-
+        if (!other.isEditable()) {
+            App.setPlayerNames(playerOneField.getText(), playerTwoField.getText());
             App.setRoot("game");
         }
-    }
-
-    /**
-     * Validates a name for the game and score file.
-     */
-    private boolean validName(String name) {
-        return !name.isBlank() && !name.contains(";") &&
-                !name.contains("\n") && !name.contains("\r");
     }
 
     /**
      * Displays a validation error.
      */
     private void showError(String message) {
-        new Alert(Alert.AlertType.WARNING, message).showAndWait();
+        Alert alert = new Alert(Alert.AlertType.WARNING, message);
+        alert.setTitle("Aviso");
+        alert.setHeaderText("Aviso");
+        alert.showAndWait();
     }
 
     /**

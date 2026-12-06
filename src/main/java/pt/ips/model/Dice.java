@@ -3,21 +3,14 @@ package pt.ips.model;
 import java.util.Random;
 
 /**
- * Represents a standard six-sided dice used to generate random values during gameplay.
+ * Represents a six-sided die used to generate random values during gameplay.
  */
 public class Dice {
 
-    private Random random;
+    private final Random random = new Random();
 
     /**
-     * Creates a new six-sided dice with an initialized random number generator.
-     */
-    public Dice() {
-        this.random = new Random();
-    }
-
-    /**
-     * Rolls the dice and returns the resulting face value.
+     * Rolls the die and returns the resulting face value.
      *
      * @return a random integer between 1 and 6 (inclusive)
      */

@@ -2,13 +2,13 @@ package pt.ips.model;
 
 /**
  * Represents an abstract combat card with a name, base power, and {@link PowerType}.
- * Subclasses define how combat force and final damage are calculated during a round.
+ * Subclasses determine the damage dealt when they win a round.
  */
 public abstract class Card {
 
-    private String name;
-    private int basePower;
-    private PowerType powerType;
+    private final String name;
+    private final int basePower;
+    private final PowerType powerType;
     private boolean used;
 
     /**
@@ -33,7 +33,6 @@ public abstract class Card {
         this.name = name;
         this.basePower = basePower;
         this.powerType = powerType;
-        this.used = false;
     }
 
     /**
@@ -70,14 +69,17 @@ public abstract class Card {
      * @param bonus     the additional bonus applied to the calculation
      * @return the total computed force
      */
-    public abstract int calculateForce(int diceValue, int bonus);
+    public int calculateForce(int diceValue, int bonus) {
+        return basePower + diceValue + bonus;
+    }
 
     /**
      * Calculates the damage inflicted by this card when it wins a round.
      *
+     * @param opponent the losing card
      * @return the damage value
      */
-    public abstract int calculateDamage();
+    public abstract int calculateDamage(Card opponent);
 
     /**
      * Marks this card as used so it cannot be played again until reset.

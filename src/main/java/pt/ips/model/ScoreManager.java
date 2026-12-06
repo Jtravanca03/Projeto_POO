@@ -19,7 +19,7 @@ public class ScoreManager {
     /**
      * Loads the highest score from the file.
      */
-    public void load() {
+    private void load() {
         if (Files.exists(FILE_PATH)) {
             try {
                 String[] data = Files.readString(FILE_PATH).split(";");
@@ -29,7 +29,7 @@ public class ScoreManager {
 
             } catch (IOException | IllegalArgumentException |
                      IndexOutOfBoundsException e) {
-                System.out.println("Error loading score.");
+                System.err.println("Não foi possível ler o recorde.");
             }
         }
     }
@@ -37,16 +37,11 @@ public class ScoreManager {
     /**
      * Saves the highest score to the file.
      */
-    public void save() {
-        if (highestRecord != null) {
-            try {
-                Files.writeString(FILE_PATH,
-                        highestRecord.getPlayerName() + ";" +
-                        highestRecord.getScore());
-
-            } catch (IOException e) {
-                System.out.println("Error saving score.");
-            }
+    private void save() {
+        try {
+            Files.writeString(FILE_PATH, highestRecord.getPlayerName() + ";" + highestRecord.getScore());
+        } catch (IOException e) {
+            System.err.println("Não foi possível guardar o recorde.");
         }
     }
 
@@ -58,11 +53,6 @@ public class ScoreManager {
      */
     public void updateRecord(String name, int score) {
         ScoreRecord record = new ScoreRecord(name, score);
-
-        if (name.contains(";") || name.contains("\n") ||
-                name.contains("\r")) {
-            throw new IllegalArgumentException("Invalid name.");
-        }
 
         if (highestRecord == null ||
                 score > highestRecord.getScore()) {

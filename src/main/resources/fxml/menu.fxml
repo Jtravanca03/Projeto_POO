@@ -7,7 +7,7 @@
 <VBox xmlns="http://javafx.com/javafx/17"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="pt.ips.controller.MenuController"
-      stylesheets="@../../css/menu.css"
+      stylesheets="@../css/setup.css"
       styleClass="menu-background"
       alignment="CENTER"
       spacing="20"
@@ -18,18 +18,18 @@
                fitHeight="245"
                preserveRatio="true">
         <image>
-            <Image url="@../../images/logo.png"/>
+            <Image url="@../images/shared/logo.png"/>
         </image>
     </ImageView>
 
     <Button styleClass="play-button"
-            accessibleText="Play"
+            accessibleText="Jogar"
             onAction="#onPlayClick">
         <graphic>
             <ImageView fitWidth="175"
                        preserveRatio="true">
                 <image>
-                    <Image url="@../../images/play-button.png"/>
+                    <Image url="@../images/menu/play-button.png"/>
                 </image>
             </ImageView>
         </graphic>

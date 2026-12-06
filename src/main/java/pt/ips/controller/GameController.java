@@ -185,7 +185,7 @@ public class GameController {
             case "Rei" -> "king";
             case "Dragão" -> "dragon";
             case "Gigante" -> "giant";
-            default -> throw new IllegalArgumentException("Unknown card: " + card.getName());
+            default -> throw new IllegalArgumentException("Carta desconhecida: " + card.getName());
         };
     }
 

@@ -5,11 +5,11 @@ package pt.ips.model;
  */
 public class GameConfiguration {
 
-    private String difficulty;
-    private int initialHp;
-    private int defenseBonus;
-    private int maxRounds;
-    private int cardsPerPlayer;
+    private final String difficulty;
+    private final int initialHp;
+    private final int defenseBonus;
+    private static final int MAX_ROUNDS = 10;
+    private static final int CARDS_PER_PLAYER = 5;
 
     /**
      * Creates a new game configuration based on the chosen difficulty level.
@@ -32,11 +32,8 @@ public class GameConfiguration {
             defenseBonus = 1;
 
         } else {
-            throw new IllegalArgumentException("Invalid difficulty.");
+            throw new IllegalArgumentException("Dificuldade inválida.");
         }
-
-        maxRounds = 10;
-        cardsPerPlayer = 5;
     }
 
     /**
@@ -72,7 +69,7 @@ public class GameConfiguration {
      * @return the maximum number of rounds
      */
     public int getMaxRounds() {
-        return maxRounds;
+        return MAX_ROUNDS;
     }
 
     /**
@@ -81,6 +78,6 @@ public class GameConfiguration {
      * @return the number of cards per player
      */
     public int getCardsPerPlayer() {
-        return cardsPerPlayer;
+        return CARDS_PER_PLAYER;
     }
 }

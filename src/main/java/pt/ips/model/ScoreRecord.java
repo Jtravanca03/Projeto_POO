@@ -6,8 +6,8 @@ package pt.ips.model;
  */
 public class ScoreRecord {
 
-    private String playerName;
-    private int score;
+    private final String playerName;
+    private final int score;
 
     /**
      * Creates a score record with the player's name and score.
@@ -18,12 +18,12 @@ public class ScoreRecord {
      *                                  or the score is negative.
      */
     public ScoreRecord(String playerName, int score) {
-        if (playerName == null || playerName.isBlank()) {
-            throw new IllegalArgumentException("Invalid Name");
+        if (!Player.isValidName(playerName)) {
+            throw new IllegalArgumentException("Nome de jogador inválido.");
         }
 
         if (score < 0) {
-            throw new IllegalArgumentException("Invalid Score");
+            throw new IllegalArgumentException("A pontuação não pode ser negativa.");
         }
 
         this.score = score;

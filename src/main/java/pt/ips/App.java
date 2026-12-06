@@ -13,16 +13,13 @@ import pt.ips.model.GameConfiguration;
 import java.io.IOException;
 
 /**
- * Main JavaFX application entry point responsible for initializing the primary stage,
- * managing view navigation between FXML screens, dynamically scaling the viewport,
- * and holding shared session state such as {@link GameConfiguration} and player names.
+ * Starts the game and manages screen navigation, scaling and match setup.
  */
 public class App extends Application {
 
     private static final double BASE_WIDTH = 800;
     private static final double BASE_HEIGHT = 550;
 
-    private static Scene scene;
     private static StackPane viewport;
     private static Region currentView;
 
@@ -43,7 +40,7 @@ public class App extends Application {
 
         viewport = new StackPane();
 
-        scene = new Scene(viewport, BASE_WIDTH, BASE_HEIGHT);
+        Scene scene = new Scene(viewport, BASE_WIDTH, BASE_HEIGHT);
 
         viewport.widthProperty().addListener(
                 (observable, oldValue, newValue) -> resizeView());
@@ -73,7 +70,7 @@ public class App extends Application {
      */
     public static FXMLLoader setRoot(String fxml) throws IOException {
 
-        FXMLLoader loader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/" + fxml + ".fxml"));
         currentView = loader.load();
         currentView.setManaged(false);
 
@@ -125,8 +122,7 @@ public class App extends Application {
      *
      * @param configuration the selected {@link GameConfiguration}
      */
-    public static void setGameConfiguration(
-            GameConfiguration configuration) {
+    public static void setGameConfiguration(GameConfiguration configuration) {
 
         gameConfiguration = configuration;
         playerOneName = null;
@@ -148,8 +144,7 @@ public class App extends Application {
      * @param firstName  the first player's name
      * @param secondName the second player's name
      */
-    public static void setPlayerNames(
-            String firstName, String secondName) {
+    public static void setPlayerNames(String firstName, String secondName) {
 
         playerOneName = firstName;
         playerTwoName = secondName;

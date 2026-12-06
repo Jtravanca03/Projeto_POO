@@ -18,7 +18,22 @@ do Instituto Politécnico de Setúbal.
 
 ## Execução
 
+Na pasta do projeto, execute:
+
+```sh
 mvn clean javafx:run
+```
+
+O jogo guarda o recorde em `scores.txt` na pasta de execução. O ficheiro é
+criado no fim da primeira partida. Execute o jogo na mesma pasta para
+consultar o recorde nas partidas seguintes.
+
+## Testes do modelo
+
+Execute `mvn test` e, em seguida, a classe de testes de consola:
+
+- Windows: `java -cp "target/classes;target/test-classes" pt.ips.model.TestModel`
+- Linux ou macOS: `java -cp "target/classes:target/test-classes" pt.ips.model.TestModel`
 
 ## Autores
 

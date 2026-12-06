@@ -8,20 +8,20 @@
 <?import javafx.scene.layout.StackPane?>
 
 <StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="pt.ips.controller.VictoryController" stylesheets="@../../css/victory.css"
+           fx:controller="pt.ips.controller.VictoryController" stylesheets="@../css/victory.css"
            styleClass="victory-screen" prefWidth="924" prefHeight="520">
     <Pane styleClass="victory-board" prefWidth="924" prefHeight="520" maxWidth="-Infinity" maxHeight="-Infinity">
         <Region styleClass="castle" prefWidth="924" prefHeight="520" opacity="0.7"/>
         <ImageView layoutX="192" layoutY="20" fitWidth="544" preserveRatio="true">
-            <image><Image url="@../../images/victory/victory-banner.png"/></image>
+            <image><Image url="@../images/victory/victory-banner.png"/></image>
         </ImageView>
         <Label fx:id="bannerText" layoutX="287" layoutY="93" prefWidth="354" prefHeight="45" alignment="CENTER"/>
 
         <ImageView layoutX="46" layoutY="210" fitWidth="376" preserveRatio="true">
-            <image><Image url="@../../images/victory/player-one-score.png"/></image>
+            <image><Image url="@../images/victory/player-one-score.png"/></image>
         </ImageView>
         <ImageView layoutX="502" layoutY="210" fitWidth="376" preserveRatio="true">
-            <image><Image url="@../../images/victory/player-two-score.png"/></image>
+            <image><Image url="@../images/victory/player-two-score.png"/></image>
         </ImageView>
         <Label fx:id="firstName" layoutX="64" layoutY="210" prefWidth="340" prefHeight="40"/>
         <Label fx:id="secondName" layoutX="520" layoutY="210" prefWidth="340" prefHeight="40"/>
@@ -29,7 +29,7 @@
         <Label fx:id="secondScore" layoutX="752" layoutY="248" prefWidth="112" prefHeight="49" styleClass="points"/>
 
         <ImageView layoutX="242" layoutY="342" fitWidth="400" preserveRatio="true">
-            <image><Image url="@../../images/victory/high-score.png"/></image>
+            <image><Image url="@../images/victory/high-score.png"/></image>
         </ImageView>
         <Label fx:id="recordName" layoutX="428" layoutY="342" prefWidth="138" prefHeight="50" alignment="CENTER"/>
         <Label fx:id="recordScore" layoutX="570" layoutY="342" prefWidth="66" prefHeight="50"/>

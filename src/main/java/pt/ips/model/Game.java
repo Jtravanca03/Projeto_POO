@@ -1,22 +1,19 @@
 package pt.ips.model;
 
-import java.util.List;
-
 /**
  * Manages a match between two players.
  */
 public class Game {
 
-    private Player player1;
-    private Player player2;
-    private GameConfiguration config;
-    private ScoreManager scoreManager;
-    private Dice dice = new Dice();
+    private final Player player1;
+    private final Player player2;
+    private final GameConfiguration config;
+    private final ScoreManager scoreManager;
+    private final Dice dice = new Dice();
     private int currentRound = 1;
     private int turn = 1;
     private int dice1;
     private int dice2;
-    private boolean finished;
 
     /**
      * Creates a new game with two players.
@@ -29,9 +26,9 @@ public class Game {
     public Game(String name1, String name2, GameConfiguration config,
                 ScoreManager scoreManager) {
 
-        if (!validName(name1) || !validName(name2) ||
+        if (!Player.isValidName(name1) || !Player.isValidName(name2) ||
                 name1.trim().equalsIgnoreCase(name2.trim()) || config == null) {
-            throw new IllegalArgumentException("Invalid game configuration.");
+            throw new IllegalArgumentException("Configuração de jogo inválida.");
         }
 
         this.config = config;
@@ -39,35 +36,6 @@ public class Game {
 
         player1 = new Player(name1.trim(), new GameCharacter(config.getInitialHp()));
         player2 = new Player(name2.trim(), new GameCharacter(config.getInitialHp()));
-
-        player1.getCards().addAll(createCards());
-        player2.getCards().addAll(createCards());
-    }
-
-    /**
-     * Checks if a player's name is valid.
-     *
-     * @param name Player's name.
-     * @return True if the name is valid.
-     */
-    private boolean validName(String name) {
-        return name != null && !name.isBlank() &&
-                !name.contains(";") && !name.contains("\n") && !name.contains("\r");
-    }
-
-    /**
-     * Creates the five cards available to each player.
-     *
-     * @return List containing the five cards.
-     */
-    public static List<Card> createCards() {
-        return List.of(
-                new AttackCard("Cavaleiro", 5, PowerType.AD),
-                new AttackCard("Mago", 5, PowerType.AP),
-                new DefenseCard("Rei", 5, PowerType.AP),
-                new AttackCard("Dragão", 6, PowerType.AP),
-                new DefenseCard("Gigante", 5, PowerType.AD)
-        );
     }
 
     /**
@@ -90,10 +58,8 @@ public class Game {
      * @param index Position of the card in the list.
      */
     public void chooseCard(Player player, int index) {
-        if (player == null || player != getCurrentPlayer() ||
-                index < 0 || index >= player.getCards().size() ||
-                !player.getCards().get(index).isAvailable()) {
-            throw new IllegalArgumentException("Invalid card selection.");
+        if (player == null || player != getCurrentPlayer()) {
+            throw new IllegalArgumentException("Não é a vez deste jogador.");
         }
 
         player.chooseCard(index);
@@ -108,7 +74,7 @@ public class Game {
     public int rollDice(Player player) {
         if (player == null || player != getCurrentPlayer() ||
                 player.getChosenCard() == null) {
-            throw new IllegalStateException("Invalid move.");
+            throw new IllegalStateException("Jogada inválida.");
         }
 
         int value = dice.roll();
@@ -128,7 +94,7 @@ public class Game {
      */
     public void resolveRound() {
         if (isOver() || turn != 3) {
-            throw new IllegalStateException("Invalid round.");
+            throw new IllegalStateException("A ronda não pode ser resolvida.");
         }
 
         Card card1 = player1.getChosenCard();
@@ -152,7 +118,7 @@ public class Game {
         currentRound++;
         turn = 1;
 
-        if (currentRound == 6 && !isOver()) {
+        if (currentRound == config.getCardsPerPlayer() + 1 && !isOver()) {
             player1.resetCards();
             player2.resetCards();
         }
@@ -187,11 +153,7 @@ public class Game {
      * @param opponent Losing card.
      */
     private void applyDamage(Player winner, Player loser, Card card, Card opponent) {
-        int damage = card.calculateDamage();
-
-        if (card instanceof DefenseCard && opponent instanceof AttackCard) {
-            damage = 2;
-        }
+        int damage = card.calculateDamage(opponent);
 
         damage = Math.min(damage, loser.getCharacter().getCurrentHp());
 
@@ -233,15 +195,7 @@ public class Game {
     /**
      * Awards victory points and updates the global score record.
      */
-    public void finish() {
-        if (!isOver()) {
-            throw new IllegalStateException("Game is not over.");
-        }
-
-        if (finished) {
-            return;
-        }
-
+    private void finish() {
         Player winner = getWinner();
 
         if (winner != null) {
@@ -252,8 +206,6 @@ public class Game {
             scoreManager.updateRecord(player1.getName(), player1.getPoints());
             scoreManager.updateRecord(player2.getName(), player2.getPoints());
         }
-
-        finished = true;
     }
 
     /**

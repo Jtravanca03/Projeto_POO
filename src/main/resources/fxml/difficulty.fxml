@@ -7,7 +7,7 @@
 <BorderPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="pt.ips.controller.DifficultyController"
-            stylesheets="@../../css/difficulty.css"
+            stylesheets="@../css/setup.css"
             styleClass="difficulty-background"
             onKeyPressed="#onKeyPressed"
             focusTraversable="true"
@@ -20,14 +20,14 @@
             <ImageView fitWidth="180"
                        preserveRatio="true">
                 <image>
-                    <Image url="@../../images/logo.png"/>
+                    <Image url="@../images/shared/logo.png"/>
                 </image>
             </ImageView>
 
             <ImageView fitWidth="380"
                        preserveRatio="true">
                 <image>
-                    <Image url="@../../images/difficulty-title.png"/>
+                    <Image url="@../images/difficulty/difficulty-title.png"/>
                 </image>
             </ImageView>
 
@@ -46,7 +46,7 @@
                                fitHeight="280"
                                preserveRatio="true">
                         <image>
-                            <Image url="@../../images/normal-button.png"/>
+                            <Image url="@../images/difficulty/normal-button.png"/>
                         </image>
                     </ImageView>
                 </graphic>
@@ -62,7 +62,7 @@
                                fitHeight="280"
                                preserveRatio="true">
                         <image>
-                            <Image url="@../../images/hard-button.png"/>
+                            <Image url="@../images/difficulty/hard-button.png"/>
                         </image>
                     </ImageView>
                 </graphic>
